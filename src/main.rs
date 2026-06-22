@@ -19,7 +19,7 @@ fn main()
 	let args: Vec<String> = env::args().collect();
         if args.len() < 2
         {
-                println!("\x1b[38;5;9mInvalid number of arguments. \nUsage: iread <Path>");
+                println!("\x1b[38;5;9mInvalid number of arguments. \nUsage: iread <Path>\x1b[38;5;7m");
                 process::exit(1);
         }
 	println!("------------------------------------>");
@@ -28,7 +28,8 @@ fn main()
             		Ok(()) => println!("\x1b[38;5;11m------------------------------------>\x1b[38;5;7m"),
             		Err(e) => eprintln!("\x1b[38;5;9m------------------------------------>\nError reading file or directory: {} \n------------------------------------>\x1b[38;5;7m", e),
         	}
-	}	
+	}
+	println!("\x1b[38;5;7m");	
 }
 fn iread(arg: &str) -> std::io::Result<()>{
 	let path_name = check_path(arg); //get path
