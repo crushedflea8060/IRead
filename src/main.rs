@@ -44,9 +44,8 @@ fn iread(arg: &str) -> std::io::Result<()>{
 		let paths = std::fs::read_dir(path_name)?;
 		println!("Directory Contents:\n\x1b[38;5;11m------------------------------------>\x1b[38;5;7m");
     		for path in paths {
-        		print!("{}      ", path?.path().display());
+        		println!("{:?}", path?.file_name());
     		}
-		println!("");
 	}
 	else if attributes.is_file()
 	{
